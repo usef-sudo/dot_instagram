@@ -13,12 +13,6 @@ class ThemeBloc extends Bloc<ThemeEvent, ThemeState> {
       }
     });
 
-    on<ToggleLanguageEvent>((event, emit) {
-      if (state.isEnglish == true) {
-        emit(ThemeState(state.themeMode, false));
-      } else {
-        emit(ThemeState(state.themeMode, true));
-      }
-    });
+
   }
 }
