@@ -1,0 +1,30 @@
+{
+  "email": "البريد الإلكتروني",
+  "enter_email": "أدخل البريد الإلكتروني",
+  "invalid_email": "بريد إلكتروني غير صالح",
+
+  "password": "كلمة المرور",
+  "enter_password": "أدخل كلمة المرور",
+  "min_6_characters": "6 أحرف على الأقل",
+
+  "forgot_password": "هل نسيت كلمة المرور؟",
+  "login": "تسجيل الدخول",
+
+  "dont_have_account": "ليس لديك حساب؟",
+  "create_now": "إنشاء حساب",
+
+  "no_user_found": "لا يوجد مستخدم بهذا البريد.",
+  "wrong_password": "كلمة المرور غير صحيحة.",
+  "login_failed": "فشل تسجيل الدخول",
+  "something_went_wrong": "حدث خطأ ما",
+  "full_name": "الاسم الكامل",
+  "enter_full_name": "أدخل الاسم الكامل",
+  "confirm_password": "تأكيد كلمة المرور",
+  "passwords_dont_match": "كلمتا المرور غير متطابقتين",
+  "create_account": "إنشاء حساب",
+  "camera": "الكاميرا",
+  "gallery": "المعرض",
+  "password_too_weak": "كلمة المرور ضعيفة جدًا",
+  "email_already_exists": "البريد الإلكتروني موجود بالفعل",
+  "registration_failed": "فشل إنشاء الحساب"
+}

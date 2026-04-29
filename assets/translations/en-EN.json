@@ -1,0 +1,30 @@
+{
+  "email": "Email",
+  "enter_email": "Enter email",
+  "invalid_email": "Invalid email",
+
+  "password": "Password",
+  "enter_password": "Enter password",
+  "min_6_characters": "Minimum 6 characters",
+
+  "forgot_password": "Forgot password?",
+  "login": "Login",
+
+  "dont_have_account": "Don't have an account?",
+  "create_now": "Create Now",
+
+  "no_user_found": "No user found.",
+  "wrong_password": "Wrong password.",
+  "login_failed": "Login failed",
+  "something_went_wrong": "Something went wrong",
+  "full_name": "Full name",
+  "enter_full_name": "Enter full name",
+  "confirm_password": "Confirm password",
+  "passwords_dont_match": "Passwords don't match",
+  "create_account": "Create account",
+  "camera": "Camera",
+  "gallery": "Gallery",
+  "password_too_weak": "Password is too weak",
+  "email_already_exists": "Email already exists",
+  "registration_failed": "Registration failed"
+}
