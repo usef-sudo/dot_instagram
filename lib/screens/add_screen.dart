@@ -135,8 +135,8 @@ class _AddPostScreenState extends State<AddPostScreen> {
   Future<String> _uploadToCloudinary(XFile? pickedImage) async {
     final file = File(pickedImage!.path);
 
-    String cloudName = "";
-    String preset = "";
+    String cloudName = "23456";
+    String preset = "234567";
 
     final request = http.MultipartRequest(
       "POST",
