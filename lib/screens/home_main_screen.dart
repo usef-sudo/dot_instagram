@@ -29,6 +29,7 @@ class HomePage extends StatelessWidget {
             final userId = post['userId'];
             final image = post['image'];
             final caption = post['caption'];
+            final tag = post['tag'];
 
             return FutureBuilder<DocumentSnapshot>(
               future: FirebaseFirestore.instance
@@ -52,6 +53,7 @@ class HomePage extends StatelessWidget {
                   userImage: userImage,
                   postImage: image,
                   caption: caption,
+                  tag: tag,
                 );
               },
             );
@@ -68,12 +70,14 @@ class _PostItem extends StatelessWidget {
   final String userImage;
   final String postImage;
   final String caption;
+  final String tag;
 
   const _PostItem({
     required this.name,
     required this.userImage,
     required this.postImage,
     required this.caption,
+    required this.tag,
   });
 
   @override
@@ -85,17 +89,24 @@ class _PostItem extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           /// 👤 USER INFO
-          ListTile(
-            leading: CircleAvatar(
-              backgroundImage: userImage.isNotEmpty
-                  ? NetworkImage(userImage)
-                  : null,
-              child: userImage.isEmpty ? const Icon(Icons.person) : null,
-            ),
-            title: Text(
-              name,
-              style: const TextStyle(fontWeight: FontWeight.bold),
-            ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              ListTile(
+                leading: CircleAvatar(
+                  backgroundImage: userImage.isNotEmpty
+                      ? NetworkImage(userImage)
+                      : null,
+                  child: userImage.isEmpty ? const Icon(Icons.person) : null,
+                ),
+                title: Text(
+                  name,
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+              ),
+
+              Chip(label: Text(tag)),
+            ],
           ),
 
           /// 🖼 IMAGE

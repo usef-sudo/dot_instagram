@@ -3,8 +3,11 @@ import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:http/http.dart' as http;
+import 'package:image/image.dart' as img;
+import 'package:tflite_flutter/tflite_flutter.dart';
 
 class AddPostScreen extends StatefulWidget {
   final String userId;
@@ -28,6 +31,9 @@ class _AddPostScreenState extends State<AddPostScreen> {
 
   XFile? pickedImage;
   bool _isLoading = false;
+  String imageTag = "";
+  Interpreter? _interpreter;
+  List<String> labels = [];
 
   @override
   void dispose() {
@@ -82,11 +88,14 @@ class _AddPostScreenState extends State<AddPostScreen> {
     try {
       final imageUrl = await _uploadToCloudinary(pickedImage);
 
+      imageTag = await _classifyImage(pickedImage);
+
       await FirebaseFirestore.instance.collection("posts").add({
         "userId": widget.userId,
         "image": imageUrl,
         "caption": _captionController.text.trim(),
         "createdAt": Timestamp.now(),
+        'tag': imageTag,
       });
 
       _showSnack("Post added");
@@ -135,8 +144,8 @@ class _AddPostScreenState extends State<AddPostScreen> {
   Future<String> _uploadToCloudinary(XFile? pickedImage) async {
     final file = File(pickedImage!.path);
 
-    String cloudName = "23456";
-    String preset = "234567";
+    String cloudName = "";
+    String preset = "";
 
     final request = http.MultipartRequest(
       "POST",
@@ -157,6 +166,70 @@ class _AddPostScreenState extends State<AddPostScreen> {
     }
   }
 
+  Future<String> _classifyImage(XFile? pickedImage) async {
+    final file = File(pickedImage!.path);
+
+    try {
+      final bytes = await file.readAsBytes();
+
+      img.Image? image = img.decodeImage(bytes);
+
+      img.Image resized = img.copyResize(image!, width: 224, height: 224);
+
+      int width = resized.width;
+      int height = resized.height;
+
+      var input = List.generate(
+        1,
+        (_) => List.generate(
+          height,
+          (y) => List.generate(width, (x) {
+            // Use getPixel method which is safer and handles bounds checking
+            img.Pixel pixel = resized.getPixel(x, y);
+
+            // Extract RGB components from the pixel value
+            int r = pixel.r.toInt();
+            int g = pixel.g.toInt();
+            int b = pixel.b.toInt();
+
+            // Normalize RGB values to [0, 1]
+            return [r / 255.0, g / 255.0, b / 255.0];
+          }),
+        ),
+      );
+
+      // Get the actual output shape from the interpreter
+      var outputTensor = _interpreter!.getOutputTensor(0);
+      var outputShape = outputTensor.shape;
+      int outputSize =
+          outputShape[outputShape.length -
+              1]; // Get the last dimension (number of classes)
+
+      var output = List.generate(1, (_) => List.filled(outputSize, 0.0));
+
+      _interpreter!.run(input, output);
+
+      int maxIndex = 0;
+      double maxScore = 0;
+
+      for (int i = 0; i < output[0].length; i++) {
+        if (output[0][i] > maxScore) {
+          maxScore = output[0][i];
+          maxIndex = i;
+        }
+      }
+
+      // Ensure maxIndex is within bounds of labels array
+      if (maxIndex >= labels.length) {
+        return "Unknown (${(maxScore * 100).toStringAsFixed(2)}%)";
+      }
+
+      return "${labels[maxIndex]} (${(maxScore * 100).toStringAsFixed(2)}%)";
+    } catch (e) {
+      return e.toString();
+    }
+  }
+
   void _showSnack(String msg) {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
   }
@@ -166,9 +239,27 @@ class _AddPostScreenState extends State<AddPostScreen> {
     // TODO: implement initState
     super.initState();
 
+    initTfModel();
+
     if (widget.post != null) {
       _captionController.text = widget.post!["caption"];
     }
+  }
+
+  void initTfModel() async {
+    try {
+      _interpreter = await Interpreter.fromAsset(
+        'assets/animal_or_plant/my_model.tflite',
+      );
+
+      final labelData = await rootBundle.loadString(
+        'assets/animal_or_plant/labels.txt',
+      );
+      labels = labelData
+          .split('\n')
+          .where((label) => label.toString().isNotEmpty)
+          .toList();
+    } catch (e) {}
   }
 
   @override

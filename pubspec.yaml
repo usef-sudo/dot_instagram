@@ -41,6 +41,9 @@ dependencies:
   image_picker: ^1.2.1
   easy_localization: ^3.0.8
   flutter_bloc:
+  image: ^4.8.0
+  #tensorflow_lite_flutter: ^3.0.0
+  tflite_flutter: ^0.12.1
 
 dev_dependencies:
   flutter_test:
