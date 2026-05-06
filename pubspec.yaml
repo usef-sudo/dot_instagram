@@ -72,6 +72,8 @@ flutter:
      - assets/dot_logo.png
      - assets/translations/ar-AR.json
      - assets/translations/en-EN.json
+     - assets/animal_or_plant/my_model.tflite
+     - assets/animal_or_plant/labels.txt
 
 
   # An image asset can refer to one or more resolution-specific "variants", see

@@ -92,16 +92,18 @@ class _PostItem extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              ListTile(
-                leading: CircleAvatar(
-                  backgroundImage: userImage.isNotEmpty
-                      ? NetworkImage(userImage)
-                      : null,
-                  child: userImage.isEmpty ? const Icon(Icons.person) : null,
-                ),
-                title: Text(
-                  name,
-                  style: const TextStyle(fontWeight: FontWeight.bold),
+              Expanded(
+                child: ListTile(
+                  leading: CircleAvatar(
+                    backgroundImage: userImage.isNotEmpty
+                        ? NetworkImage(userImage)
+                        : null,
+                    child: userImage.isEmpty ? const Icon(Icons.person) : null,
+                  ),
+                  title: Text(
+                    name,
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
                 ),
               ),
 
